@@ -1,1 +1,223 @@
-hh
+/* ==========================================================
+   Portfolio stylesheet
+   Linked from every page. Per-page themes (movie pages) are
+   set with a class on <body>, e.g. <body class="theme-blade">
+   ========================================================== */
+
+:root {
+  --bg: #0f1226;
+  --bg-soft: #181c3a;
+  --card: #1d2247;
+  --text: #e8eaf6;
+  --muted: #a3a9d1;
+  --accent: #6c8cff;
+  --accent-2: #b36cff;
+  --border: rgba(255, 255, 255, 0.1);
+  --radius: 16px;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* ---------- Reset / base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  padding: 3rem 1.25rem 4rem;
+  min-height: 100vh;
+  font-family: var(--font);
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--text);
+  background:
+    radial-gradient(900px 500px at 10% -10%, rgba(108, 140, 255, 0.18), transparent 60%),
+    radial-gradient(800px 500px at 100% 0%, rgba(179, 108, 255, 0.14), transparent 60%),
+    var(--bg);
+  background-attachment: fixed;
+}
+
+/* Keep page content in a readable centered column */
+body { padding-inline: max(1.25rem, calc((100vw - 760px) / 2)); }
+
+/* ---------- Typography ---------- */
+h1, h2, h3 { line-height: 1.2; margin-top: 0; margin-bottom: 0.6rem; }
+
+h1 {
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+h2 { font-size: clamp(1.2rem, 3vw, 1.6rem); font-weight: 600; color: var(--muted); }
+h3 { font-size: 1.25rem; font-weight: 700; margin-top: 1.6rem; }
+
+p { margin-top: 0; margin-bottom: 1.1rem; color: var(--text); }
+
+ul, ol { padding-left: 1.4rem; margin-top: 0; margin-bottom: 1.2rem; }
+li { margin-bottom: 0.5rem; }
+li::marker { color: var(--accent); font-weight: 700; }
+
+hr {
+  border: 0;
+  height: 1px;
+  margin: 2rem auto;
+  background: linear-gradient(90deg, transparent, var(--border), transparent);
+}
+
+/* ---------- Links ---------- */
+a {
+  color: var(--accent);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+a:hover, a:focus-visible { color: var(--accent-2); }
+a:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 3px; border-radius: 4px; }
+
+/* Links that wrap a heading (home page project titles) */
+a:has(> h3) { display: inline-block; }
+a > h3 { margin: 1.8rem 0 0.8rem; }
+
+/* ---------- Images ---------- */
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+img:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+}
+
+/* The home page uses height="200"; keep that look but let width flow */
+img[height] { width: auto; max-width: 100%; }
+
+/* ---------- Home page ---------- */
+/* About / Contact links at the bottom */
+body > a:not(:has(h3)) {
+  display: inline-block;
+  margin: 0 0.5rem 0.5rem 0;
+  padding: 0.55rem 1.2rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--text);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  transition: background 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+}
+
+body > a:not(:has(h3)):hover {
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  border-color: transparent;
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+/* ---------- Content pages (about, contact, birthday) ---------- */
+body.page > h1 { margin-bottom: 1.2rem; }
+
+body.page ul {
+  list-style: none;
+  padding: 0;
+}
+body.page ul li {
+  padding: 0.8rem 1rem;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: 10px;
+}
+
+body.page p { color: #d5d8f0; }
+
+.contact-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem 1.75rem;
+  box-shadow: var(--shadow);
+}
+.contact-card p { margin: 0; }
+
+/* ---------- Movie list pages ---------- */
+body.movies { text-align: center; }
+body.movies ol {
+  display: block;
+  margin-inline: auto;
+  text-align: left;
+  padding: 0;
+  list-style: none;
+  counter-reset: rank;
+  width: 100%;
+  max-width: 480px;
+}
+body.movies ol li {
+  counter-increment: rank;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.9rem 1.1rem;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+body.movies ol li::before {
+  content: counter(rank);
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.2rem;
+  height: 2.2rem;
+  font-weight: 800;
+  color: #fff;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+}
+body.movies ol li:hover { transform: translateX(6px); border-color: var(--accent); }
+body.movies ol li a { font-weight: 600; font-size: 1.1rem; flex: 1; }
+
+/* ---------- Single movie pages ---------- */
+body.movie { text-align: center; }
+body.movie h1 {
+  padding: 0.6rem 1rem;
+  border-radius: var(--radius);
+  background: var(--accent);
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  color: var(--bg);
+}
+body.movie img { margin: 0 auto 1.5rem; }
+body.page img { margin: 0 0 1.5rem; }
+body.movie h2 { color: var(--accent); text-align: left; margin-top: 1.5rem; }
+body.movie p  { text-align: left; color: var(--text); }
+
+/* Per-movie color themes (replace the old inline styles) */
+.theme-blade  { --bg: #1b1d6b; --bg-soft: #23268a; --card: #2a2eb0; --text: #eeeeee; --muted: #cfd2ff; --accent: #068fff; --accent-2: #4e4feb; }
+.theme-dead   { --bg: #0f3a2a; --bg-soft: #164b60; --card: #164b60; --text: #e9fff1; --muted: #a2ff86; --accent: #4fc0d0; --accent-2: #a2ff86; }
+.theme-500    { --bg: #2b2a12; --bg-soft: #3a3716; --card: #3a3716; --text: #fffec4; --muted: #cbffa9; --accent: #ff9b9b; --accent-2: #cbffa9; }
+.theme-movies { --bg: #071952; --card: #0e2a73; --text: #97feed; --muted: #35a29f; --accent: #35a29f; --accent-2: #97feed; }
+
+.theme-blade h1, .theme-dead h1, .theme-500 h1 { color: var(--bg); }
+.theme-movies h1 { -webkit-text-fill-color: transparent; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 600px) {
+  body { padding-top: 2rem; padding-bottom: 3rem; font-size: 1rem; }
+  img[height] { height: auto; width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; scroll-behavior: auto !important; }
+}
